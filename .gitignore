@@ -1,0 +1,24 @@
+# Dependencies & build output
+node_modules/
+native/build/
+
+# Release artifacts — NEVER publish: the keyed package carries the friend-group key
+dist/
+
+# Friend-group key safety net (lives in %LOCALAPPDATA%, never in the repo)
+**/friend-group-v2.json
+**/group.json
+
+# Logs & local
+*.log
+.wrangler/
+*.local
+.env
+.env.*
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*.swp
+.vscode/
+.idea/

@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self' ws: wss:; media-src 'self' blob:; img-src 'self' data:">
+  <title>Kino</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <header class="titlebar">
+    <button type="button" class="brand" id="home-link" data-i18n-aria="brand.aria" aria-label="Kino ana ekran">
+      <img class="brand-icon" src="./seyir-mark.svg" width="26" height="26" alt=""><span>Kino</span>
+    </button>
+    <nav id="navigation" class="segmented" data-i18n-aria="nav.aria" aria-label="Yayın" hidden>
+      <button type="button" id="nav-host" data-i18n="nav.host">Yayın Yap</button>
+      <button type="button" id="nav-view" data-i18n="nav.view">Yayına Katıl</button>
+    </nav>
+    <div class="lang-switch segmented" role="group" data-i18n-aria="lang.aria" aria-label="Dil">
+      <button type="button" id="lang-tr" data-lang="tr">TR</button>
+      <button type="button" id="lang-en" data-lang="en">EN</button>
+    </div>
+    <div class="profile" id="profile" hidden>
+      <button type="button" id="profile-button" aria-expanded="false"><span class="avatar" id="profile-avatar">D</span><span id="profile-name"></span><span class="chevron" aria-hidden="true"></span></button>
+      <form id="profile-edit" class="profile-popover" hidden>
+        <label for="profile-input" data-i18n="name.label">Görünen ad</label>
+        <input id="profile-input" maxlength="32" required>
+        <button class="primary" data-i18n="save">Kaydet</button>
+        <div class="profile-meta">
+          <span id="app-version"></span>
+          <button type="button" class="link" id="check-update" data-i18n="update.check" hidden>Güncellemeleri denetle</button>
+        </div>
+      </form>
+    </div>
+  </header>
+  <div id="update-bar" class="update-bar" hidden>
+    <span id="update-text"></span>
+    <div class="update-actions">
+      <button type="button" class="primary small" id="update-apply" data-i18n="update.apply">Güncelle</button>
+      <button type="button" class="ghost small" id="update-dismiss" data-i18n="update.later">Daha sonra</button>
+    </div>
+  </div>
+  <div id="notice" class="notice" role="status" hidden><span id="notice-text"></span><button type="button" id="notice-close" data-i18n-aria="notice.close" aria-label="Bildirimi kapat">×</button></div>
+  <main>
+    <section id="welcome" class="centered" hidden>
+      <form id="welcome-form" class="entry card">
+        <div class="entry-head">
+          <img src="./seyir-mark.svg" width="40" height="40" alt="">
+          <p data-i18n="welcome.tagline">Arkadaşlarınla ekranını paylaş, birlikte izleyin.</p>
+        </div>
+        <label for="welcome-name" data-i18n="name.label">Görünen ad</label>
+        <input id="welcome-name" data-i18n-ph="name.ph" placeholder="Adını yaz" maxlength="32" required>
+        <button class="primary large" data-i18n="welcome.continue">Devam Et</button>
+      </form>
+    </section>
+
+    <section id="home" class="centered" hidden>
+      <div class="entry home-actions">
+        <div class="home-intro"><h1 data-i18n="home.title">Yayın sende.</h1><p data-i18n="home.sub">Ekranını paylaş. Arkadaşların kodla katılsın.</p></div>
+        <button type="button" class="primary large start-action" id="prepare">
+          <span class="start-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8M12 17v4"/></svg></span>
+          <span class="start-text" data-i18n="home.start">Yayın Başlat</span>
+          <span aria-hidden="true" class="start-arrow">→</span>
+        </button>
+        <div class="or" aria-hidden="true"><span data-i18n="home.or">veya</span></div>
+        <form id="join-form" class="join-form">
+          <label for="invite" data-i18n="home.joinLabel">Yayına Katıl</label>
+          <div class="join-row">
+            <input id="invite" data-i18n-ph="invite.ph" placeholder="Davet kodu" inputmode="numeric" maxlength="500" spellcheck="false" autocomplete="off" required>
+            <button class="primary" id="join-button" data-i18n="join" data-i18n-title="join.title" title="Davet koduyla yayına katıl">Katıl</button>
+          </div>
+        </form>
+        <p id="group-hint" class="group-hint" hidden><span data-i18n="group.hint">Arkadaş grubu bu kurulumda yüklü değil; internet yayını için gerekiyor.</span> <button type="button" class="link" id="import-group" data-i18n="group.import">Grup dosyasını içe aktar</button></p>
+      </div>
+    </section>
+
+    <section id="preparation" hidden>
+      <div class="room-bar">
+        <button type="button" class="ghost" id="prep-back" data-i18n="prep.back">‹ Ana Ekran</button>
+        <strong class="room-title" data-i18n="prep.title">Yayın Hazırlığı</strong>
+      </div>
+      <div class="prep-layout">
+        <div class="stage">
+          <div class="video-frame">
+            <video id="prep-video" muted autoplay playsinline hidden></video>
+            <div class="video-state" id="prep-placeholder" data-i18n="prep.placeholder">Önizlemek için pencere veya ekran seç.</div>
+          </div>
+        </div>
+        <aside class="setup card">
+          <div class="setup-scroll">
+            <section class="field-group">
+              <label for="prep-source" class="field-label" data-i18n="source.label">Görüntü</label>
+              <div class="source-bar">
+                <select id="prep-source"></select>
+                <button type="button" class="icon-button" id="refresh-desktop" data-i18n-aria="refresh.sources" data-i18n-title="refresh" aria-label="Görüntü kaynaklarını yenile" title="Yenile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 5v6h-6"/></svg></button>
+              </div>
+              <button type="button" id="preview-source" class="preview-button btn-ico" data-i18n-title="preview.title" title="Seçili kaynağı burada önizle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg><span data-i18n="preview">Önizle</span></button>
+              <p class="capture-hint" id="prep-capture-hint" data-i18n="hint.pickMonitor">Tam ekran oyun listede yoksa oynadığın monitörü seç. Monitör seçiminde tüm ekran paylaşılır.</p>
+            </section>
+            <section class="field-group preparation-options">
+              <label for="prep-quality" class="field-label" data-i18n="quality.label">Yayın kalitesi</label>
+              <select id="prep-quality">
+                <option value="balanced" data-i18n="quality.balanced">Dengeli · 1080p / 30 FPS</option>
+                <option value="game" data-i18n="quality.game">Oyun · 1080p / 60 FPS</option>
+                <option value="light" data-i18n="quality.light">Hafif · 720p / 30 FPS</option>
+              </select>
+            </section>
+            <section class="field-group network-choice">
+              <label for="broadcast-network" class="field-label" data-i18n="network.label">Yayın ağı</label>
+              <select id="broadcast-network">
+                <option value="internet" data-i18n="network.internet">İnternet</option>
+                <option value="local" data-i18n="network.local">Yerel ağ</option>
+              </select>
+            </section>
+            <section id="prep-mixer" class="audio-panel"></section>
+          </div>
+          <div class="setup-footer">
+            <button type="button" class="primary large btn-ico" id="start-broadcast" data-i18n-title="start.title" title="Yayını başlat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5l12 7-12 7z"/></svg><span data-i18n="start">Yayını Başlat</span></button>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="live" tabindex="-1" hidden>
+      <div class="room-bar live-bar">
+        <div class="live-indicator"><span class="live-dot"></span><strong data-i18n="live">Canlı</strong><span id="room-stat"></span></div>
+        <div id="host-actions" class="host-actions">
+          <select id="invite-network" data-i18n-aria="invite.networkAria" aria-label="Davet ağı" hidden></select>
+          <output id="short-invite" data-i18n-aria="invite.codeAria" aria-label="Davet kodu" hidden></output>
+          <button type="button" class="btn-ico" id="copy-invite" data-i18n-title="copy.title" title="Davet kodunu panoya kopyala"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span class="label">Davet Kodunu Kopyala</span></button>
+          <button type="button" class="btn-ico danger" id="end-broadcast" data-i18n-title="end.title" title="Yayını bitir ve odayı kapat"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/></svg><span data-i18n="end">Yayını Bitir</span></button>
+        </div>
+        <button type="button" class="btn-ico" id="leave-broadcast" data-i18n-title="leave.title" title="Yayından ayrıl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4"/><path d="M9 16l-5-4 5-4"/><path d="M4 12h12"/></svg><span data-i18n="leave">Yayından Ayrıl</span></button>
+      </div>
+      <div class="live-layout" id="live-layout">
+        <div class="live-main">
+          <div class="player">
+            <div class="video-frame" id="live-video-frame">
+              <video id="live-video" muted autoplay playsinline></video>
+              <div class="video-state" id="live-placeholder" data-i18n="live.connecting">Yayın bağlanıyor…</div>
+            </div>
+            <div class="playback-bar">
+              <span class="player-caption" id="monitor-caption" data-i18n="monitor.caption">Kaynak önizlemesi</span>
+              <button type="button" class="chip btn-ico" id="monitor-test" aria-pressed="false" data-i18n-title="monitortest.title" title="Kodlanmış yayını bu bilgisayarda kontrol et. Açıkken ek işlem gücü kullanır."><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg><span data-i18n="monitortest">İzleyici testi</span></button>
+              <div class="player-audio">
+                <span id="monitor-label" data-i18n="listen">Yayını Dinle</span>
+                <button type="button" class="icon-button" id="mute" data-i18n-aria="mute.on" data-i18n-title="mute.on" aria-label="Yayın sesini aç" title="Yayın sesini aç" data-muted="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path class="sound-on" d="M16.5 9a4 4 0 0 1 0 6M19 6.5a7.5 7.5 0 0 1 0 11"/><path class="sound-off" d="M16.5 9.5l5 5M21.5 9.5l-5 5"/></svg></button>
+                <input type="range" id="playback-volume" min="0" max="100" value="65" data-i18n-aria="playback.aria" aria-label="Oynatma sesi">
+                <span id="playback-state" class="muted-text" data-i18n="muted">Sessiz</span>
+              </div>
+              <button type="button" class="icon-button" id="cinema" aria-pressed="false" data-i18n-aria="cinema" data-i18n-title="cinema.title" aria-label="Sinema modu" title="Sinema modu (T)"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 9h18M3 15h18"/></svg></button>
+              <button type="button" class="icon-button" id="fullscreen" data-i18n-aria="fullscreen" data-i18n-title="fullscreen.title" aria-label="Tam ekran" title="Tam ekran (F)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+            </div>
+          </div>
+          <div class="source-bar live-source" id="live-source-controls">
+            <label for="live-source" data-i18n="source.label">Görüntü</label>
+            <select id="live-source"></select>
+            <button type="button" class="icon-button" id="refresh-live-desktop" data-i18n-aria="refresh.sources" data-i18n-title="refresh" aria-label="Görüntü kaynaklarını yenile" title="Yenile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 5v6h-6"/></svg></button>
+            <select id="resolution" data-i18n-aria="resolution.aria" aria-label="Çözünürlük">
+              <option value="720">720p</option><option value="1080" selected>1080p</option><option value="1440">1440p</option>
+            </select>
+            <select id="fps" data-i18n-aria="fps.aria" aria-label="Kare hızı">
+              <option value="30" selected>30 FPS</option><option value="60">60 FPS</option>
+            </select>
+          </div>
+          <p class="capture-hint" id="live-capture-hint" hidden></p>
+          <div class="stream-status-bar"><output id="stream-health" aria-live="polite"></output><span class="keyboard-hint"><kbd>Enter</kbd> <span data-i18n="kbd.chat">sohbet</span> <kbd>T</kbd> <span data-i18n="kbd.cinema">sinema</span> <kbd>F</kbd> <span data-i18n="kbd.fullscreen">tam ekran</span></span></div>
+          <section id="live-mixer" class="audio-panel card"></section>
+        </div>
+        <aside id="side" class="side">
+          <section class="chat-panel card">
+            <div class="side-tabs" role="tablist">
+              <div class="segmented">
+                <button type="button" id="chat-tab" role="tab" aria-selected="true" aria-controls="chat-view" data-i18n="chat">Sohbet</button>
+                <button type="button" id="viewers-tab" role="tab" aria-selected="false" aria-controls="viewers-view"><span data-i18n="viewers">İzleyiciler</span> <span id="viewer-count">0</span></button>
+              </div>
+              <button type="button" class="icon-button" id="collapse-side" data-i18n-aria="side.collapse" data-i18n-title="side.collapse" aria-label="Yan paneli kapat" title="Yan paneli kapat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+            </div>
+            <div id="chat-view" class="chat-view" role="tabpanel" aria-labelledby="chat-tab">
+              <div id="chat-log" role="log" tabindex="0"></div>
+              <form id="chat-form">
+                <input id="chat-message" data-i18n-ph="chat.ph" data-i18n-aria="chat.aria" placeholder="Mesaj yaz…" aria-label="Sohbet mesajı" maxlength="500" autocomplete="off" required>
+                <button class="primary send" data-i18n-aria="chat.send" data-i18n-title="chat.send" aria-label="Mesajı gönder" title="Mesajı gönder"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></button>
+              </form>
+            </div>
+            <div id="viewers-view" class="viewers-view" role="tabpanel" aria-labelledby="viewers-tab" hidden></div>
+          </section>
+          <details id="chat-preferences" class="chat-preferences">
+            <summary data-i18n="chatPrefs">Sohbet ayarları</summary>
+            <div class="message-sound-settings">
+              <label class="toggle-heading" for="message-sound"><strong data-i18n="msgSound">Mesaj sesi</strong><input type="checkbox" role="switch" id="message-sound" checked></label>
+              <label class="sound-volume" for="message-volume"><span data-i18n="notifLevel">Bildirim seviyesi</span> <input type="range" id="message-volume" min="0" max="100" value="25" data-i18n-aria="notifLevel.aria" aria-label="Mesaj bildirim ses seviyesi"></label>
+              <button type="button" class="small" id="test-message-sound" data-i18n="testSound">Sesi dene</button>
+            </div>
+            <section id="overlay-settings" class="overlay-settings">
+              <label class="toggle-heading"><strong data-i18n="overlay.title">Sohbet Katmanı</strong><input type="checkbox" role="switch" id="overlay-enabled"></label>
+              <label for="overlay-display" data-i18n="overlay.display">Gösterilecek ekran</label>
+              <select id="overlay-display"><option value="" data-i18n="overlay.followShared">Paylaşılan ekranı izle</option></select>
+              <label for="overlay-position" data-i18n="overlay.position">Konum</label>
+              <select id="overlay-position">
+                <option value="top-left" data-i18n="pos.tl">Sol üst</option><option value="top-right" data-i18n="pos.tr">Sağ üst</option><option value="bottom-left" data-i18n="pos.bl">Sol alt</option><option value="bottom-right" data-i18n="pos.br">Sağ alt</option>
+              </select>
+              <div class="overlay-fields">
+                <label><span data-i18n="overlay.fontSize">Yazı boyutu</span> <input id="overlay-font" type="number" min="12" max="30" value="17"></label>
+                <label><span data-i18n="overlay.duration">Süre (sn)</span> <input id="overlay-duration" type="number" min="3" max="60" value="12"></label>
+              </div>
+              <div class="overlay-preview" id="overlay-preview"><span data-i18n="overlay.previewEmpty">Sohbet mesajları burada görünür.</span></div>
+              <p class="empty-hint" data-i18n="overlay.hint">Oyun üzerinde görmek için kenarlıksız tam ekran kullan. Özel tam ekran oyunlarda katman görünmeyebilir.</p>
+            </section>
+          </details>
+        </aside>
+        <button type="button" id="expand-side" data-i18n-aria="side.expand" data-i18n-title="side.expand" data-i18n="side.expandText" aria-label="Sohbet ve izleyicileri aç" title="Yan paneli aç" hidden>‹ Sohbet</button>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
