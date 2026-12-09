@@ -13,6 +13,13 @@ const apps = [];
 const profiles = [];
 const WIDTH = 1376, HEIGHT = 885;
 
+const GRID = (() => {
+  const W = 1000, H = 300, vx = 500, lines = [];
+  for (let bx = -360; bx <= 1360; bx += 60) lines.push(`M${vx} 0L${bx} ${H}`);           // perspective verticals
+  for (let k = 1; k <= 13; k++) { const y = (H * Math.pow(k / 13, 1.95)).toFixed(1); lines.push(`M0 ${y}L${W} ${y}`); }
+  return `<svg class="grid" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none"><g>${lines.map(d => `<path d="${d}"/>`).join('')}</g></svg>`;
+})();
+
 const SCENE = `<!doctype html><meta charset="utf-8"><title>Movie Night</title>
 <style>
   html,body{margin:0;height:100%;overflow:hidden;background:#140a26;font-family:'Segoe UI',system-ui,sans-serif}
@@ -21,17 +28,20 @@ const SCENE = `<!doctype html><meta charset="utf-8"><title>Movie Night</title>
     overflow:hidden;background:radial-gradient(circle,#fff4d6,#ffd98a 58%,#ff9e5e);box-shadow:0 0 150px 45px #ff9e5e55}
   .sun::after{content:"";position:absolute;left:0;right:0;bottom:0;height:42%;
     background:repeating-linear-gradient(0deg,#160f33 0 3px,transparent 3px 11px)}
+  .grid{position:absolute;left:0;right:0;bottom:0;width:100%;height:36%;
+    -webkit-mask:linear-gradient(180deg,transparent,#000 15%)}
+  .grid path{stroke:#2fe4ff;stroke-width:1.3;fill:none;opacity:.5;filter:drop-shadow(0 0 2px #2fe4ff55)}
+  .refl{position:absolute;left:50%;bottom:0;width:150px;height:36%;transform:translateX(-50%);
+    background:linear-gradient(180deg,#ffe4b0bb,#ffb36b22 55%,transparent);filter:blur(7px);opacity:.5}
   .mtn{position:absolute;left:0;right:0;bottom:36%;height:150px;background:#140a26;
     clip-path:polygon(0 100%,10% 46%,22% 82%,38% 24%,52% 72%,66% 32%,80% 78%,92% 40%,100% 60%,100% 100%)}
   .glow{position:absolute;left:0;right:0;bottom:36%;height:2px;
-    background:linear-gradient(90deg,transparent,#ffe9bf,transparent);box-shadow:0 0 22px 5px #ffb36b55}
-  .refl{position:absolute;left:50%;bottom:0;width:150px;height:36%;transform:translateX(-50%);
-    background:linear-gradient(180deg,#ffdca0aa,#ffb36b22 55%,transparent);filter:blur(7px);opacity:.55}
+    background:linear-gradient(90deg,transparent,#ffe9bf,transparent);box-shadow:0 0 22px 5px #ffb36b66}
   .tag{position:absolute;top:22px;left:26px;color:#fff;font-weight:600;font-size:16px;letter-spacing:.2px;
     background:#00000055;padding:7px 14px;border-radius:9px}
   .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#c6f432;margin-right:8px;vertical-align:1px}
 </style>
-<div class="sky"></div><div class="sun"></div><div class="mtn"></div><div class="refl"></div><div class="glow"></div>
+<div class="sky"></div><div class="sun"></div>${GRID}<div class="refl"></div><div class="mtn"></div><div class="glow"></div>
 <div class="tag"><span class="dot"></span>Movie Night · 1:24:07</div>`;
 
 async function launch(name) {
