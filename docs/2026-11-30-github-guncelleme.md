@@ -1,6 +1,6 @@
 # Kino — GitHub ile otomatik güncelleme
 
-Kino, güncellemeleri herkese açık bir GitHub deposundan (`bynkrn/kino`) alır.
+Kino, güncellemeleri herkese açık bir GitHub deposundan (`0x7839332f/kino`) alır.
 Arkadaş grubu anahtarı hiçbir zaman bu depoya girmez; anahtar kullanıcının veri
 klasöründe durur ve güncellemeler ona dokunmaz.
 
@@ -27,9 +27,9 @@ kopyalanır. Sonraki her güncelleme GitHub'daki anahtarsız paketten iner ve bu
 
 ## İlk kurulum (bir kez)
 
-1. GitHub'da **herkese açık** bir repo aç: `bynkrn/kino`.
+1. GitHub'da **herkese açık** bir repo aç: `0x7839332f/kino`.
 2. Depo adını değiştireceksen `updater.cjs` içindeki `DEFAULT_REPO` değerini ve
-   `scripts/publish-release.cjs` içindeki `REPO` değerini güncelle. (Şu an `bynkrn/kino`.)
+   `scripts/publish-release.cjs` içindeki `REPO` değerini güncelle. (Şu an `0x7839332f/kino`.)
 3. `npm run package` sonrası `npm run setup` ile anahtarlı kurucuyu üret:
    `dist/Kino-<sürüm>-Setup-kurulum.exe`. Bunu arkadaşına **doğrudan** gönder
    (herkese açık repoya koyma). O çift tıklayıp kurar; güncellemeleri uygulama içinden alır.
@@ -45,7 +45,7 @@ kopyalanır. Sonraki her güncelleme GitHub'daki anahtarsız paketten iner ve bu
 5. GitHub Release oluştur (komutu `npm run release` çıktısı yazar):
 
    ```powershell
-   gh release create v<sürüm> "dist\Kino-<sürüm>-win-x64.zip" "dist\manifest.json" --repo bynkrn/kino --title "Kino <sürüm>" --notes "Değişiklikler"
+   gh release create v<sürüm> "dist\Kino-<sürüm>-win-x64.zip" "dist\manifest.json" --repo 0x7839332f/kino --title "Kino <sürüm>" --notes "Değişiklikler"
    ```
 
    `gh` yoksa: repo → Releases → Draft a new release → Tag `v<sürüm>` → iki dosyayı

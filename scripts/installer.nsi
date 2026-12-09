@@ -33,7 +33,7 @@ VIAddVersionKey "ProductName" "Kino"
 VIAddVersionKey "FileVersion" "${VERSION}"
 VIAddVersionKey "ProductVersion" "${VERSION}"
 VIAddVersionKey "FileDescription" "Kino kurucusu"
-VIAddVersionKey "LegalCopyright" "bynkrn"
+VIAddVersionKey "LegalCopyright" "0x7839332f"
 
 !define MUI_ICON "${ICON}"
 !define MUI_UNICON "${ICON}"
@@ -66,7 +66,7 @@ Section "Kino" SecMain
   WriteRegStr HKCU "Software\Kino" "InstallDir" "$INSTDIR"
   WriteRegStr HKCU "${UNINST_KEY}" "DisplayName" "Kino"
   WriteRegStr HKCU "${UNINST_KEY}" "DisplayVersion" "${VERSION}"
-  WriteRegStr HKCU "${UNINST_KEY}" "Publisher" "bynkrn"
+  WriteRegStr HKCU "${UNINST_KEY}" "Publisher" "0x7839332f"
   WriteRegStr HKCU "${UNINST_KEY}" "DisplayIcon" "$INSTDIR\Kino.exe"
   WriteRegStr HKCU "${UNINST_KEY}" "UninstallString" '"$INSTDIR\Uninstall.exe"'
   WriteRegStr HKCU "${UNINST_KEY}" "InstallLocation" "$INSTDIR"
