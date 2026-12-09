@@ -23,15 +23,15 @@ const SCENE = `<!doctype html><meta charset="utf-8"><title>Movie Night</title>
     background:repeating-linear-gradient(0deg,#160f33 0 3px,transparent 3px 11px)}
   .mtn{position:absolute;left:0;right:0;bottom:36%;height:150px;background:#140a26;
     clip-path:polygon(0 100%,10% 46%,22% 82%,38% 24%,52% 72%,66% 32%,80% 78%,92% 40%,100% 60%,100% 100%)}
-  .grid{position:absolute;left:-20%;right:-20%;bottom:0;height:34%;
-    background:repeating-linear-gradient(90deg,transparent,transparent 44px,#19e3ff55 45px,#19e3ff55 46px),
-    repeating-linear-gradient(0deg,transparent,transparent 36px,#19e3ff55 37px,#19e3ff55 38px);
-    transform:perspective(340px) rotateX(74deg);transform-origin:bottom}
+  .glow{position:absolute;left:0;right:0;bottom:36%;height:2px;
+    background:linear-gradient(90deg,transparent,#ffe9bf,transparent);box-shadow:0 0 22px 5px #ffb36b55}
+  .refl{position:absolute;left:50%;bottom:0;width:150px;height:36%;transform:translateX(-50%);
+    background:linear-gradient(180deg,#ffdca0aa,#ffb36b22 55%,transparent);filter:blur(7px);opacity:.55}
   .tag{position:absolute;top:22px;left:26px;color:#fff;font-weight:600;font-size:16px;letter-spacing:.2px;
     background:#00000055;padding:7px 14px;border-radius:9px}
   .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#c6f432;margin-right:8px;vertical-align:1px}
 </style>
-<div class="sky"></div><div class="sun"></div><div class="mtn"></div><div class="grid"></div>
+<div class="sky"></div><div class="sun"></div><div class="mtn"></div><div class="refl"></div><div class="glow"></div>
 <div class="tag"><span class="dot"></span>Movie Night · 1:24:07</div>`;
 
 async function launch(name) {
