@@ -17,11 +17,11 @@ const SCENE = `<!doctype html><meta charset="utf-8"><title>Movie Night</title>
 <style>
   html,body{margin:0;height:100%;overflow:hidden;background:#140a26;font-family:'Segoe UI',system-ui,sans-serif}
   .sky{position:absolute;inset:0;background:linear-gradient(180deg,#160f33 0%,#3a1c63 34%,#7c2f72 58%,#e85d9b 76%,#ffb36b 90%,#ffe0a3 100%)}
-  .sun{position:absolute;left:50%;top:57%;transform:translate(-50%,-50%);width:260px;height:260px;border-radius:50%;
-    background:radial-gradient(circle,#fff4d6,#ffd98a 58%,#ff9e5e);box-shadow:0 0 160px 50px #ff9e5e44}
-  .sun::after{content:"";position:absolute;left:0;right:0;bottom:0;height:46%;
-    background:repeating-linear-gradient(0deg,#160f33,#160f33 7px,transparent 7px,transparent 15px)}
-  .mtn{position:absolute;left:0;right:0;bottom:34%;height:150px;background:#140a26;
+  .sun{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:230px;height:230px;border-radius:50%;
+    overflow:hidden;background:radial-gradient(circle,#fff4d6,#ffd98a 58%,#ff9e5e);box-shadow:0 0 150px 45px #ff9e5e55}
+  .sun::after{content:"";position:absolute;left:0;right:0;bottom:0;height:42%;
+    background:repeating-linear-gradient(0deg,#160f33 0 3px,transparent 3px 11px)}
+  .mtn{position:absolute;left:0;right:0;bottom:36%;height:150px;background:#140a26;
     clip-path:polygon(0 100%,10% 46%,22% 82%,38% 24%,52% 72%,66% 32%,80% 78%,92% 40%,100% 60%,100% 100%)}
   .grid{position:absolute;left:-20%;right:-20%;bottom:0;height:34%;
     background:repeating-linear-gradient(90deg,transparent,transparent 44px,#19e3ff55 45px,#19e3ff55 46px),
